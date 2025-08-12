@@ -1,0 +1,101 @@
+<div class="lg:col-span-2">
+  <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <h3 class="text-lg font-semibold text-gray-900 mb-6">{{ selectedCategory.label }}</h3>
+    
+    <!-- Category selector (optional) -->
+    <div class="flex space-x-2 mb-6 overflow-x-auto">
+      <button *ngFor="let cat of categories" 
+              (click)="selectCategory(cat)"
+              class="px-4 py-2 rounded-md"
+              [class.bg-blue-100]="selectedCategory.key === cat.key"
+              [class.text-blue-700]="selectedCategory.key === cat.key">
+        {{ cat.label }}
+      </button>
+    </div>
+
+    <!-- General Settings -->
+    <div *ngIf="selectedCategory.key === 'general'" class="space-y-6">
+      <form (ngSubmit)="saveSettings()">
+        <div>
+          <label class="block mb-1 font-medium text-gray-700" for="siteName">Site Name</label>
+          <input [(ngModel)]="siteSettings.siteName" name="siteName" id="siteName" type="text" 
+                 class="w-full border border-gray-300 rounded px-3 py-2" />
+        </div>
+
+        <div>
+          <label class="block mb-1 font-medium text-gray-700" for="emailNotifications">Email Notifications</label>
+          <select [(ngModel)]="siteSettings.emailNotifications" name="emailNotifications" id="emailNotifications" 
+                  class="w-full border border-gray-300 rounded px-3 py-2">
+            <option value="enabled">Enabled</option>
+            <option value="disabled">Disabled</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="flex items-center space-x-2">
+            <input [(ngModel)]="siteSettings.maintenanceMode" name="maintenanceMode" type="checkbox" 
+                   class="rounded border-gray-300 text-blue-600" />
+            <span class="text-gray-700">Maintenance Mode</span>
+          </label>
+        </div>
+
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+          Save Changes
+        </button>
+      </form>
+    </div>
+
+    <!-- Account Settings -->
+    <div *ngIf="selectedCategory.key === 'account'" class="space-y-4">
+      <div class="flex items-center space-x-4">
+        <img [src]="userProfile.avatar" alt="Profile" class="w-16 h-16 rounded-full">
+        <div>
+          <h4 class="font-semibold">{{ userProfile.name }}</h4>
+          <p class="text-gray-600">{{ userProfile.email }}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <p class="text-sm text-gray-500">Member since</p>
+          <p>{{ userProfile.joinedDate }}</p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Last login</p>
+          <p>{{ userProfile.lastLogin  }}</p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <h4 class="font-medium mb-2">Notification Preferences</h4>
+        <div class="space-y-2">
+          <label class="flex items-center space-x-2">
+            <input [(ngModel)]="userProfile.notificationPreferences.email" type="checkbox" 
+                   class="rounded border-gray-300 text-blue-600" />
+            <span>Email Notifications</span>
+          </label>
+          <label class="flex items-center space-x-2">
+            <input [(ngModel)]="userProfile.notificationPreferences.push" type="checkbox" 
+                   class="rounded border-gray-300 text-blue-600" />
+            <span>Push Notifications</span>
+          </label>
+        </div>
+      </div>
+
+      <button (click)="updateProfile()" 
+              class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+        Update Profile
+      </button>
+    </div>
+
+    <!-- Other categories -->
+    <div *ngIf="selectedCategory.key !== 'general' && selectedCategory.key !== 'account'" 
+         class="text-gray-500 italic">
+      Settings for "{{ selectedCategory.label }}" coming soon...
+      <p class="mt-2">Here's some dummy content for demonstration:</p>
+      <ul class="list-disc pl-5 mt-2">
+        <li *ngFor="let item of [1,2,3]">Feature {{ item }} for {{ selectedCategory.label }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
